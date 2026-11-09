@@ -19,7 +19,7 @@ will be cloned into `dissertation/`) and the defense presentation (`defense/`).
 |---|---|---|
 | 1. | Workspace: folders, agent rules, dissertation build script | done 2026-11-05 |
 | 2. | Collect the official requirements into `logistics/guidelines/` | **in progress**: Duke Graduate School + ECE sources fetched 2026-11-05 ([Reports-001](../reports/Reports-001-fetch-dissertation-defense-guidelines.md)); follow-ups in [TODO-002](../todo/TODO-002-defense-requirements-follow-up.md) |
-| 3. | Dissertation: clone the Overleaf project into `dissertation/`, build it locally | **in progress**: cloned and building 2026-11-05 ([Reports-002](../reports/Reports-002-dissertation-template-comparison.md)); chapter skeleton set up 2026-11-09, no text yet ([Reports-003](../reports/Reports-003-dissertation-skeleton.md)) |
+| 3. | Dissertation: clone the Overleaf project into `dissertation/`, build it locally | **in progress**: cloned and building 2026-11-05 ([Reports-002](../reports/Reports-002-dissertation-template-comparison.md)); chapter skeleton set up 2026-11-09, no text yet ([Reports-003](../reports/Reports-003-dissertation-skeleton.md)); length trial with the Platinum and Vortex paper texts on branch `trial-include-papers` ([Reports-004](../reports/Reports-004-trial-include-papers-length.md)) |
 | 4. | Defense: talk and slides in `defense/` | not started |
 
 **Out of scope right now:** anything in `defense/`. The human asked for it to stay empty

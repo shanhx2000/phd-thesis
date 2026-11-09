@@ -27,7 +27,7 @@ each ProQuest submission. Last run: **2026-11-09**, on the empty skeleton (18 pa
 | F05 | Copyright page after the Abstract Title Page: "(1) the copyright notice, (2) your full legal name, and (3) the year of submission" (p. 7), centered, just above the bottom margin (p. 8) | auto (link while `hyperref` is on) + manual | PASS: **"All rights reserved"** (decided 2026-11-09; the template's Creative Commons sample is commented out). **Check the wording with the department** before submission (TODO in `dissertation.tex`, listed by `check_format.py`). The class prints the **compile year** (`\number\year`; `\date{}` is ignored), so build the submission PDF in 2027 |
 | F06 | "1.5-inch margin on the left side and a 1-inch margin on the top, right side, and bottom"; bottom "measured from below the page number"; everything, including figures and page numbers, inside (p. 8) | **auto** (rendered ink) | PASS (tightest: left 1.50, right 1.05, top 1.01, bottom 1.01 in) |
 | F07 | Double-spaced, except multi-line list/TOC entries, title-page titles and bottom paragraphs, the copyright page, multi-line headings, indented quotations, footnotes and captions (pp. 8–9) | manual (class option `doublespace`) | — |
-| F08 | "a commonly accepted font in your field (typically Times Roman, Garamond, Arial, or Helvetica) and consistently used throughout the document" (p. 9); fonts embedded | **auto** (families per page; embedding) | PASS by decision: **keep the template's fonts** (decided 2026-11-09): body Palatino (`mathpazo`), headings Helvetica (the template's `\titleformat`), Computer Modern on pp. 1–3 and the TOC dot leaders/numbers. The check warns if any other family appears (for example, a font inside a figure). All embedded |
+| F08 | "a commonly accepted font in your field (typically Times Roman, Garamond, Arial, or Helvetica) and consistently used throughout the document" (p. 9); fonts embedded | **auto** (families per page; embedding) | Skeleton PASS by decision: **keep the template's fonts** (decided 2026-11-09). *Corrected 2026-11-09:* the body text is **Computer Modern**, not Palatino: the class's `\maketitle` runs `\fontfamily{cmr}\selectfont` outside a group, so CM stays on after the title page (the template's own sample shows the same). Palatino (`mathpazo`) appears only in parts that reset the font, such as the abstract page, math and the bibliography; headings Helvetica. **Open: CM or Palatino body** (TODO-002). With the paper texts (trial branch), fonts embedded in figures appear: DejaVu/STIX (matplotlib), Aptos, Cambria Math, DengXian, Segoe UI Symbol, Cascadia Mono (Office). All embedded |
 | F09 | Bold only for chapter/section headings, figure/table titles or captions, equations, and inside tables/figures (p. 9) | manual | — |
 | F10 | Italics only in common practice (e.g. species names, bibliographic entries) (p. 9) | manual | — |
 | F11 | Prefatory pages, chapters, appendices, bibliography and biography start on a new page (p. 9) | manual (class does it) | — |
@@ -61,6 +61,9 @@ Found by building the template (2026-11-05, [Reports-002](../agents/reports/Repo
 1. `hyperref` with `bookmarks, colorlinks` → bookmarks and links in the PDF (F20).
 2. Three font families, and Computer Modern on the title, abstract-title and copyright pages and in the TOC
    leaders (F08). Palatino is not in the guide's "typical" list. *Kept: the template's fonts (decided 2026-11-09).*
+   The class's `\maketitle` switches to Computer Modern without a group, so the **body text is CM too**,
+   although `\usepackage{mathpazo}` suggests Palatino. Tested on a copy of the trial: one line `\normalfont` after
+   `\maketitle` gives a Palatino body; pp. 1–3 stay CM; the page count does not change (73).
 3. The copyright year and the title-page year are the year of compilation; `\date{}` does nothing (F05).
 4. "List of Abbreviations and Symbols" instead of "List of Abbreviations" (F18).
 5. List of Tables and List of Figures are printed even when empty (F16).
@@ -70,6 +73,6 @@ Found by building the template (2026-11-05, [Reports-002](../agents/reports/Repo
 ## Source layout (Overleaf project)
 
 `dissertation.tex` includes: `Abstract/`, `Acknowledgements/`, (`Abbreviations/`, off), `Introduction/`,
-`Background/`, `Platinum/`, `Vortex/`, the candidate chapters `MoEWSC/` and `ReconfigOperator/`,
-`Conclusion/`, `Bibliography/references.bib`, `Biography/`. The original template files are in `template/`
+`Background/`, `Platinum/`, the candidate `MoEWSC/`, `Vortex/`, the candidate `ReconfigOperator/`
+(chapter order decided 2026-11-09), `Conclusion/`, `Bibliography/references.bib`, `Biography/`. The original template files are in `template/`
 (not compiled).

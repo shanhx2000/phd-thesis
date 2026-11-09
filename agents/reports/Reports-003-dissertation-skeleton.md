@@ -18,7 +18,8 @@ outline (headings only, no text), keeping the template's files in a `template/` 
   design automation (FP16 / 2×INT8 MAC) · 7 Conclusion. Chapter 3–4 headings follow the papers' sections.
 - **Nothing was committed or pushed to Overleaf.** The changes are in the local clone's working tree only.
 - **New format finding:** the template typesets the title, abstract-title and copyright pages, and the TOC
-  dot leaders/numbers, in Computer Modern, while the body is Palatino and headings Helvetica. The guide asks
+  dot leaders/numbers, in Computer Modern, while the body is Palatino and headings Helvetica. *(Corrected in
+  [Reports-004](Reports-004-trial-include-papers-length.md): the body text is Computer Modern too.)* The guide asks
   for one font "consistently used throughout the document" (rule F08; decision in TODO-002).
 
 ## What was done

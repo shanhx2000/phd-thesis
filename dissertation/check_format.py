@@ -210,8 +210,8 @@ def check_pdf(pdf):
            "all fonts embedded" + (f"; not embedded: {not_emb}" if not_emb else ""))
     def family(name):
         low = name.split("+")[-1].lower()
-        if re.match(r"(cmmi|cmsy|cmex|msbm|msam|lmmath|rsfs|eufm|stmary|wasy)", low):
-            return None                                  # math and symbol fonts
+        if re.match(r"(cmmi|cmsy|cmex|msbm|msam|lmmath|rsfs|eufm|stmary|wasy|tex-math|pazomath)", low):
+            return None      # math and symbol fonts (incl. the template's mathabx and mathpazo math)
         return ("Times" if re.search(r"times|nimbusrom|termes|ptm", low) else
                 "Palatino" if re.search(r"palat|palladio|pagella|ppl", low) else
                 "Helvetica/Arial" if re.search(r"helvet|arial|nimbussan|heros|phv|liberationsans", low) else
@@ -248,13 +248,18 @@ def strip_comments(s):
 
 
 def included_files(src):
+    """dissertation.tex and every file it \\include-s or \\input-s, following nested \\input-s
+    (paths are relative to the project folder, as in LaTeX)."""
     main = open(os.path.join(src, "dissertation.tex"), encoding="utf8").read()
     files = []
-    for m in re.finditer(r"\\(?:include|input)\{([^}]+)\}", strip_comments(main)):
-        p = os.path.normpath(os.path.join(src, m.group(1)))
-        p = p if p.endswith(".tex") else p + ".tex"
-        if os.path.exists(p):
-            files.append(p)
+    def follow(text):
+        for m in re.finditer(r"\\(?:include|input)\{([^}]+)\}", strip_comments(text)):
+            p = os.path.normpath(os.path.join(src, m.group(1)))
+            p = p if p.endswith(".tex") else p + ".tex"
+            if os.path.exists(p) and p not in files:
+                files.append(p)
+                follow(open(p, encoding="utf8").read())
+    follow(main)
     return main, files
 
 

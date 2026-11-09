@@ -36,6 +36,14 @@ Delete this file when every box is ticked (`G01` §2).
       `check_format.py`). Decide how the submission build turns `hyperref` off.
 - [x] ~~Fonts (rule F08)~~ — keep the template's fonts (human, 2026-11-09). `check_format.py` now
       warns only if a family outside the template's set appears.
+- [ ] **Body font, for the human (found after the decision above):** the template's body text is
+      Computer Modern, not Palatino as first reported: the class's `\maketitle` leaves `\fontfamily{cmr}`
+      on. Keep CM (what the template prints) or add `\normalfont` after `\maketitle` for a Palatino body
+      (tested: same page count). [Reports-004](../reports/Reports-004-trial-include-papers-length.md).
+- [ ] **When the paper texts go in (found by the trial, Reports-004):** long bibliography URLs and one
+      long citation cross the right margin (F06, 4 pages); figures embed other fonts (DejaVu, STIX,
+      Aptos, Cambria Math, DengXian, ...; F08); two Platinum sections start straight with a
+      subsection (F29); a contribution statement on each chapter's first page.
 - [x] ~~Bibliography style (rule F22)~~ — the template's `apa` (human, 2026-11-09).
 - [ ] **Copyright text (rule F05), check with the department:** "All rights reserved" for now (human,
       2026-11-09; the template's Creative Commons text is commented out). Ask the ECE Grad Team whether

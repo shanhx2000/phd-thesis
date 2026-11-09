@@ -48,7 +48,7 @@ resolved to `/home/hs359/.gpu-leases` (the default; `GPU_LEASE_DIR` is empty in 
 | versioned? | yes |
 | remote(s) | `origin` = `git@github.com:shanhx2000/phd-thesis.git` (cloned 2026-11-05, empty at clone time; visibility not checked, since `gh` is not installed) |
 | default branch | `main` |
-| nested repos that are NOT ours | `dissertation/Dissertation6aecdcd7c2d285066b6e7d2f/`, cloned 2026-11-05 at `aca2a31`; remote `https://git@git.overleaf.com/6aecdcd7c2d285066b6e7d2f`, branch `main`; token through a repo-local `credential.helper` that reads `~/writings/overleaf-git-token`. Human-owned (`R01` §2.2); its tracking here is open (`TODO-001`). Also the five clones in `previous-writings/` (cloned 2026-11-09; branch `main`, except Vortex on `master`; same credential helper), read-only (`R01` §2.1); listed in `previous-writings/README.md`. |
+| nested repos that are NOT ours | `dissertation/Dissertation6aecdcd7c2d285066b6e7d2f/`, cloned 2026-11-05 at `aca2a31`; remote `https://git@git.overleaf.com/6aecdcd7c2d285066b6e7d2f`, branch `main` (local commits not pushed yet), plus the local-only branch `trial-include-papers` (paper texts included to measure length; Overleaf only syncs `main`); token through a repo-local `credential.helper` that reads `~/writings/overleaf-git-token`. Human-owned (`R01` §2.2); its tracking here is open (`TODO-001`). Also the five clones in `previous-writings/` (cloned 2026-11-09; branch `main`, except Vortex on `master`; same credential helper), read-only (`R01` §2.1); listed in `previous-writings/README.md`. |
 
 ## 5. Paths that matter
 
