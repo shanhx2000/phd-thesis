@@ -1,0 +1,12 @@
+# id	deps	blocked_on	est_gpu_h	suggested_owner	title
+# One row per claimable task. Columns are TAB-separated; lines starting with # are ignored.
+#   id               short and stable: <experiment letter+number><a,b,c...>, e.g. E1a. Never reuse one.
+#   deps             tasks that must be `done` first, comma list, or - for none
+#   blocked_on       questions to the human that must be answered first (Q1,Q2), or -
+#   est_gpu_h        estimate from a MEASURED per-unit time under the load it will run with; 0 = CPU
+#   suggested_owner  coordinator | worker | any  (a default, not a lock: the claim decides)
+#   title            one line; the full contract is the same id's entry in BOARD.md
+# Examples (delete them):
+# E1a	-	-	3	any	sweep X on model A (32 cells)
+# E1b	E1a	Q2	2	worker	follow-up on E1a's best setting, scope per Q2
+# R1	E1a,E1b	-	0	coordinator	aggregate E1 into the report

@@ -1,0 +1,73 @@
+# ---- agent-workspace-template defaults. Read G06 §6 before adding a new kind of artefact,
+# ---- and add its rule here in the same commit.
+
+# Papers: PDFs are never committed; extracted text is.
+*.pdf
+!agents/**/templates/**/*.pdf
+# ...except a PDF that ships inside a skill (e.g. a theme showcase), in the template or a repo.
+!agents/skills/**/*.pdf
+!agents/vendor/**/*.pdf
+
+# Model weights, checkpoints, datasets
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.npz
+data/
+datasets/
+checkpoints/
+
+# Experiment outputs and logs
+experiments/
+*.log
+wandb/
+
+# Upstream clones (record commit hash + clone date in a note instead)
+**/repos/
+
+# Shared GPU lease directory, if one ever lands inside a repo
+.gpu-leases/
+
+# Machine-gathered raw downloads from the auto-research skill (the .md files are kept)
+agents/research/runs/*/raw/
+
+# Python / editor noise
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+
+# SSH keys and credentials -- never committed (skill remote-host). A backstop, not permission.
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.pem
+*.key
+authorized_keys
+known_hosts*
+
+# Agent-local state that must not be shared
+.claude/settings.local.json
+
+# ---- phd-thesis (repo-specific; see agents/instructions/R01-REPO-GUIDE.md §2.3)
+
+# LaTeX build output from dissertation/build.sh. The built PDF lands next to the project
+# folder and is already excluded by *.pdf above.
+/dissertation/build/
+
+# uploads/ is an inbox. The originals stay local; whatever an agent makes from them is filed in
+# a tracked folder. Only the placeholder is tracked, so the folder exists in a fresh clone.
+/uploads/*
+!/uploads/.gitkeep
+
+# Official originals in logistics/guidelines/ stay local, like the PDFs (*.pdf above): some come
+# from login-only Duke pages. Their verbatim Markdown extracts are tracked. Open: TODO-001.
+/logistics/guidelines/**/*.docx
+/logistics/guidelines/**/*.pptx
+
+# Prelim slide decks (13.7 MB and 10.2 MB) stay local; previous-writings/README.md holds their outline.
+# The Overleaf clones in previous-writings/ are nested repos: never git add them (TODO-001).
+/previous-writings/prelim-slides/*.pptx
