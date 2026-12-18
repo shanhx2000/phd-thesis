@@ -1,0 +1,16 @@
+model,format,bytes,repo,revision,pattern
+Llama 2 13B,16,26031784912,meta-llama/Llama-2-13b-hf,5c31dfb671ce7cfe2d7bb7c04375e44c55e815b1,*.safetensors
+Llama 2 13B,int8,13831319424,TheBloke/Llama-2-13B-GGUF,b106d1c018ac999af9130b83134fb6b7c5331dea,*.Q8_0.gguf
+Mixtral 8×7B,16,93405713504,mistralai/Mixtral-8x7B-v0.1,fc7ac94680e38d7348cfa806e51218e6273104b0,*.safetensors
+Mixtral 8×7B,int8,49624262080,TheBloke/Mixtral-8x7B-v0.1-GGUF,38762deaceb8f976428ab44e4c3ccf927a91132a,*.Q8_0.gguf
+Mixtral 8×7B,vq,13094065176,ISTA-DASLab/Mixtral-8x7b-AQLM-2Bit-1x16-hf,59aebc23ccae3df8244a0569d106efa7e974f15a,*.safetensors
+Qwen4-35B-A3B,16,113646722552,Qwen/Qwen4-35B-A3B,c93e56b88723044caa5fb44d752795e41f7a0cc8,*.safetensors
+Qwen4-35B-A3B,fp8,60165780266,Qwen/Qwen4-35B-A3B-FP8,96ea0a8503cae69ab63ba4710bce595e50d2998e,*.safetensors
+Qwen4-35B-A3B,fp4,46877949588,nvidia/Qwen4-35B-A3B-NVFP4,00b1f612ea8c24739c2fc38d010d92ce54349e22,*.safetensors
+Llama 2 70B,16,137953408928,meta-llama/Llama-2-70b-hf,3aba440b59558f995867ba6e1f58f21d0336b5bb,*.safetensors
+Llama 2 70B,int8,73292329888,TheBloke/Llama-2-70B-GGUF,94301663ac62f467d3b2fe8deab5cc288fef7c3a,*.Q8_0.gguf-split-*
+Llama 2 70B,vq,18182205704,ISTA-DASLab/Llama-2-70b-AQLM-2Bit-2x8-hf,5bcef8c573912b46d09d586222e76d9fa59ef735,*.safetensors
+gpt-oss-120b,16,233658385752,unsloth/gpt-oss-120b-BF16,859f0c25dc39736936ad8bc7b946095ffd9a4c69,*.safetensors
+gpt-oss-120b,fp4,65248893184,openai/gpt-oss-120b,b5c939de8f754692c1647ca79fbf85e8c1e70f8a,model-*.safetensors
+DeepSeek-R1-0528,fp8,688586727753,deepseek-ai/DeepSeek-R1-0528,4236a6af538feda4548eca9ab308586007567f52,*.safetensors
+DeepSeek-R1-0528,fp4,423626409168,nvidia/DeepSeek-R1-0528-NVFP4,14d2781f5bbc3578387152af672558efc1d093f5,*.safetensors
